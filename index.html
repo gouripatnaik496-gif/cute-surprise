@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAST OR WEST MY DAUGHTER IS THE BEST 💗</title>
+
+    <style>
+        .surprise-image {
+    width: 150px;
+    display: block;
+    margin: 20px auto 0;
+    animation: imageFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes imageFloat {
+    from {
+        transform: translateY(0px) rotate(-5deg);
+    }
+    to {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Trebuchet MS', sans-serif;
+            background: linear-gradient(135deg, #ffe1eb, #fce4ec, #e8dff5);
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 10px 40px #d99bb955;
+            z-index: 2;
+        }
+
+        .heart {
+            font-size: 65px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        h1 {
+            color: #d65b83;
+            font-size: 27px;
+        }
+
+        p {
+            color: #8d6475;
+            font-size: 16px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            margin: 10px 5px;
+            border-radius: 30px;
+            background: #f5a6c1;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #e77fa5;
+        }
+
+        #answer {
+            margin-top: 20px;
+            color: #d65b83;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .floating {
+            position: absolute;
+            animation: float 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-10vh);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="heart">💗</div>
+
+        <h1>Kiree adopted meye</h1>
+
+        <p> abhibi khepe achos?</p>
+
+        <button onclick="showAnswer('BESSTT MEYEEE YAYYY')">
+            NAHII REE 💗
+            <img src="surprise.jpeg" class="surprise-image">
+        </button>
+
+        <button onclick="showAnswer('MANEE TAA KIIII :( ')">
+            HAA ONEK BAJE TUIII
+        </button>
+
+        <div id="answer"></div>
+    </div>
+
+    <script>
+        function showAnswer(choice) {
+
+            const answer = document.getElementById("answer");
+
+            if (choice === "BESSTT MEYEEE YAYYY") {
+                answer.innerHTML =
+                    "YAYYY!! TUII AMARR SUNDORI ADOPTED MEYE 🥹💗";
+            }
+
+            else {
+                answer.innerHTML =
+                    "HEEHHH.. ACHHAA SOWWYYYY CHOCOLATE KHAWABO DAMII 🍫";
+            }
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "floating";
+            heart.innerHTML = "💗";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = "20px";
+            heart.style.animationDuration =
+                (Math.random() * 4 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
